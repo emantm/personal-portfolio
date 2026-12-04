@@ -1,72 +1,242 @@
-import { motion } from 'framer-motion';
-import React from 'react';
-import { TbExternalLink } from "react-icons/tb";
+import { useEffect, useRef, useState } from 'react'
+import {
+  FiCode,
+  FiDatabase,
+  FiGithub,
+  FiLayers,
+  FiMail,
+  FiPlus,
+  FiX,
+  FiZap,
+} from 'react-icons/fi'
+import { SiN8N } from 'react-icons/si'
+import './Projects.css'
 
 const projects = [
   {
-    id: 1,
-    title: "ECODES",
-    description: "Founded and manage a web development company that creates high-quality, user-friendly websites for clients while also developing coding tutorials to help marginalized individuals discover their passion for technology.",
-    image: "/assets/ecodes-project.png",
-    link: "#"
+    id: 'ctms',
+    title: 'CTMS task manager',
+    description:
+      'Four classmates and I built a task manager for COSC 310. Teammates can assign work, set deadlines, and track progress together.',
+    tags: ['Next.js', 'MongoDB', 'JavaScript'],
+    detail:
+      'Our team built the interface and REST API in Next.js and stored task records in MongoDB. Assigning a task sends an email to the people responsible. Members can also search by assignee, priority, or due date.',
+    contactLabel: 'Ask about the source',
   },
   {
-    id: 2,
-    title: "CTMS Task Manager",
-    description: "A comprehensive task management system built with modern web technologies. Features include project tracking, team collaboration, deadline management, and progress monitoring. Available on GitHub with full source code.",
-    image: "/assets/ctms-task-manager.png",
-    link: "https://github.com/emantm/CTMS-Task-Manager"
+    id: 'n8n',
+    title: 'Workflow automation with n8n',
+    description:
+      'I use n8n to connect apps and automate repetitive tasks for individuals and small businesses.',
+    tags: ['n8n', 'AI', 'Workflow automation'],
+    detail:
+      'In n8n, I connect a trigger to the actions it should start. In the example shown here, a single event branches into two steps, saving a record and sending a notification.',
   },
   {
-    id: 3,
-    title: "n8n AI Automation Business",
-    description: "Developed and operate an AI automation business using n8n workflow automation platform. Creating custom automation solutions for businesses to streamline operations, improve efficiency, and reduce manual tasks through intelligent workflow design.",
-    image: "/assets/n8n-automation-business.png",
-    link: "#"
-  }
-];
+    id: 'ecodes',
+    title: 'ECODES',
+    description:
+      'Through ECODES, I build websites for clients and create tutorials for people learning to code.',
+    tags: ['Web development', 'Technical education'],
+    detail:
+      'I started ECODES to bring my freelance web development and teaching together. I create coding tutorials for beginners, especially people from communities underrepresented in tech.',
+  },
+]
 
-export default function Projects() {
+function BoardArt() {
+  const columns = [
+    { label: 'To do', items: ['Plan release', 'Write tests'] },
+    { label: 'In progress', items: ['Build feature'] },
+    { label: 'Done', items: ['Set up project', 'Review changes'] },
+  ]
+
   return (
-    <div className="bg-black px-5 lg:px-28 py-8 my-8 lg:py-16 lg:my-16" id="projects">
-      <h2 className="text-2xl lg:text-4xl text-center text-white">
-        My <span className="font-extrabold">Projects</span>
-      </h2>
-
-      <div className="lg:mt-16 mt-8 lg:space-y-16 space-y-8 lg:pb-6 pb-3">
-        {projects.map((project, index) => (
-          <motion.div
-            key={project.id}
-            className={`flex justify-between items-center flex-col ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"}`}
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", stiffness: 80, damping: 10, delay: index * 0.2 }}
-            viewport={{ once: true }}
-          >
-            <div className="lg:w-[500px] w-full rounded-2xl overflow-hidden">
-              <img
-                className="w-full h-full hover:scale-105 transition-all duration-500 cursor-pointer object-cover"
-                src={project.image}
-                alt={project.title}
-              />
+    <div className="work-art work-art-board" aria-hidden="true">
+      <div className="work-board-surface">
+        <div className="work-board-top">
+          <FiLayers />
+          <b>CTMS</b>
+          <span>Team workspace</span>
+        </div>
+        <div className="work-board-title">
+          Project board <i />
+          <i />
+          <i />
+        </div>
+        <div className="work-board-columns">
+          {columns.map(({ label, items }, column) => (
+            <div
+              key={label}
+              className={'work-board-column work-column-' + column}
+            >
+              <div className="work-column-title">
+                <i />
+                {label}
+              </div>
+              {items.map((item) => (
+                <div className="work-board-task" key={item}>
+                  <i />
+                  <span>{item}</span>
+                  <div className="work-task-footer">
+                    <b />
+                    <b />
+                    <em />
+                  </div>
+                </div>
+              ))}
             </div>
-
-            <div className="lg:w-1/2 lg:space-y-6 space-y-4">
-              <h2 className="font-extrabold text-white mt-5 lg:mt-0 text-3xl lg:text-5xl">
-                {String(project.id).padStart(2, "0")}
-              </h2>
-              <p className="font-bold text-white text-xl lg:text-3xl">{project.title}</p>
-
-              <p className="font-light text-sm/6 lg:text-base text-[#71717A]">
-                {project.description}
-              </p>
-              <a href={project.link} className="text-white mt-3 block" target="_blank" rel="noopener noreferrer">
-                <TbExternalLink size={23} />
-              </a>
-            </div>
-          </motion.div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
-  );
+  )
+}
+
+function WorkflowArt() {
+  return (
+    <div className="work-art work-art-flow" aria-hidden="true">
+      <div className="work-flow-map">
+        <i className="work-flow-wire wire-input" />
+        <i className="work-flow-wire wire-top" />
+        <i className="work-flow-wire wire-bottom" />
+        <div className="work-flow-node flow-trigger">
+          <FiZap />
+          <span>Trigger</span>
+        </div>
+        <div className="work-flow-node flow-core">
+          <SiN8N />
+          <b>n8n</b>
+        </div>
+        <div className="work-flow-node flow-store">
+          <FiDatabase />
+          <span>Store</span>
+        </div>
+        <div className="work-flow-node flow-notify">
+          <FiMail />
+          <span>Notify</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function StudioArt() {
+  return (
+    <div className="work-art work-art-studio" aria-hidden="true">
+      <div className="work-studio-mark">
+        <FiCode />
+        <b>ECODES</b>
+      </div>
+    </div>
+  )
+}
+
+const art = { ctms: BoardArt, n8n: WorkflowArt, ecodes: StudioArt }
+
+export default function Projects() {
+  const [selected, setSelected] = useState(null)
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    if (selected) dialogRef.current.showModal()
+  }, [selected])
+
+  return (
+    <section
+      id="projects"
+      className="work-section"
+      aria-labelledby="work-heading"
+    >
+      <div className="container">
+        <div className="work-heading-row">
+          <div>
+            <h2 className="display-heading" id="work-heading">
+              Selected projects<span className="accent">.</span>
+            </h2>
+          </div>
+          <a
+            className="work-github"
+            href="https://github.com/emantm"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FiGithub aria-hidden="true" />
+            View GitHub
+          </a>
+        </div>
+        <div className="work-grid">
+          {projects.map((project) => {
+            const Art = art[project.id]
+            return (
+              <article
+                className={'work-card work-card-' + project.id}
+                key={project.id}
+              >
+                <Art />
+                <div className="work-card-body">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <ul
+                    className="work-tags"
+                    aria-label="Project technologies and focus"
+                  >
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className="work-action"
+                    onClick={() => setSelected(project)}
+                    aria-haspopup="dialog"
+                  >
+                    <FiPlus aria-hidden="true" />
+                    Project details
+                    <span className="work-sr"> for {project.title}</span>
+                  </button>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </div>
+      <dialog
+        ref={dialogRef}
+        className="work-dialog"
+        aria-labelledby="work-dialog-title"
+        onClose={() => setSelected(null)}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) dialogRef.current.close()
+        }}
+      >
+        <div className="work-dialog-inner">
+          <button
+            className="work-dialog-close"
+            type="button"
+            aria-label="Close project details"
+            onClick={() => dialogRef.current.close()}
+          >
+            <FiX aria-hidden="true" />
+          </button>
+          {selected && (
+            <>
+              <p className="work-eyebrow">Project details</p>
+              <h3 id="work-dialog-title">{selected.title}</h3>
+              <p className="work-dialog-copy">{selected.detail}</p>
+              <a
+                className="work-action"
+                href={
+                  'mailto:emmanuelokoye82@gmail.com?subject=' +
+                  encodeURIComponent(selected.title)
+                }
+              >
+                <FiMail aria-hidden="true" />
+                {selected.contactLabel || 'Email Emmanuel'}
+              </a>
+            </>
+          )}
+        </div>
+      </dialog>
+    </section>
+  )
 }

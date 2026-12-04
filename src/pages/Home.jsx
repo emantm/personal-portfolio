@@ -1,113 +1,22 @@
-import { motion } from "framer-motion";
-import React from "react";
-import { BiLogoGmail } from "react-icons/bi";
-import { BsGithub } from "react-icons/bs";
-import { IoLogoLinkedin } from "react-icons/io5";
-import { TypeAnimation } from "react-type-animation";
+import { LuFolderOpen, LuGraduationCap, LuMapPin } from 'react-icons/lu'
+import InternshipHighlights from '../components/InternshipHighlights'
 
 export default function Home() {
   return (
-    <div className="mt-20" id="home">
-      <div className="flex justify-between py-10 items-center px-5 lg:px-28 lg:flex-row flex-col-reverse">
-        <motion.div
-          className="lg:w-[45%]"
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeInOut" }}
-        >
-          <motion.div
-            className="text-2xl lg:text-5xl flex flex-col mt-8 lg:mt-0 gap-2 lg:gap-5 text-nowrap"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { staggerChildren: 0.2, ease: "easeInOut" },
-              },
-            }}
-          >
-            <motion.h2 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
-              Hello, <TypeAnimation
-                sequence={[
-                  'I am Emmanuel C. Okoye',
-                  1000,
-                ]}
-                speed={10}
-                style={{ fontWeight:600 }}
-                repeat={Infinity}
-              />
-            </motion.h2>
-            <motion.h2 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
-              <span className="font-extrabold">Computer Science</span>{" "}
-              <span
-                className="text-white font-extrabold"
-                style={{ WebkitTextStroke: "1px black" }}
-              >
-                Student
-              </span>
-            </motion.h2>
-            <motion.h2 variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0 } }}>
-              Based In <span className="font-extrabold">Calgary, AB.</span>
-            </motion.h2>
-          </motion.div>
-
-          <motion.p
-            className="text-[#71717A] text-sm lg:text-base mt-5"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 1 }}
-          >
-            Passionate about technology and AI, I'm a Computer Science student at UBC with a focus on software development and machine learning. I specialize in web development, AI model training, and creating educational content to empower underrepresented communities in tech.
-          </motion.p>
-
-          <motion.div
-            className="flex items-center gap-x-5 mt-10 lg:mt-14"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 1 }}
-          >
-            <motion.a
-              href="mailto:emmanuelokoye82@gmail.com"
-              className="bg-white p-2 lg:p-3 rounded border-2 border-black"
-              whileHover={{ scale: 1.1, backgroundColor: "#000", color: "#fff" }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <BiLogoGmail className="w-4 h-4 lg:w-5 lg:h-5" />
-            </motion.a>
-            <motion.a
-              href="https://linkedin.com/in/emmanuelokoye1"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white p-2 lg:p-3 rounded border-2 border-black"
-              whileHover={{ scale: 1.1, backgroundColor: "#000", color: "#fff" }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <IoLogoLinkedin className="w-4 h-4 lg:w-5 lg:h-5" />
-            </motion.a>
-            <motion.a
-              href="https://github.com/emantm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white p-2 lg:p-3 rounded border-2 border-black"
-              whileHover={{ scale: 1.1, backgroundColor: "#000", color: "#fff" }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <BsGithub className="w-4 h-4 lg:w-5 lg:h-5" />
-            </motion.a>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          className="lg:w-[55%] w-full"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, ease: "easeInOut" }}
-        >
-          <img className="h-full w-full" src="/assets/hero-vector.svg" alt="Hero Vector" />
-        </motion.div>
+    <section id="home" className="intro" aria-labelledby="intro-name">
+      <div className="container intro-grid">
+        <div className="intro-copy">
+          <p className="role-label"><span className="role-line" /> Software development &amp; AI</p>
+          <h1 id="intro-name">Emmanuel<br />Okoye<span className="accent">.</span></h1>
+          <p className="intro-summary">I’m a fourth-year computer science student at the University of British Columbia. I build full-stack applications with React, Next.js, Node.js, and MongoDB.</p>
+          <div className="intro-actions">
+            <a className="button button-primary" href="#projects"><LuFolderOpen aria-hidden="true" /> View projects</a>
+            <a className="button button-secondary" href="#education"><LuGraduationCap aria-hidden="true" /> My education</a>
+          </div>
+          <p className="intro-location"><LuMapPin aria-hidden="true" /> Calgary, Alberta</p>
+        </div>
+        <div className="intro-highlights"><InternshipHighlights /></div>
       </div>
-    </div>
-  );
-} 
+    </section>
+  )
+}
