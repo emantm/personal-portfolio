@@ -1,25 +1,26 @@
-import React from 'react'
+import Navbar from './components/Navbar'
 import Home from './pages/Home'
 import Skills from './components/Skills'
-import Navbar from './components/Navbar'
-import About from './components/About'
-import Footer from './components/Footer'
 import Projects from './components/Projects'
+import Experience from './components/Experience'
+import About from './components/About'
 import Contact from './components/Contact'
-import CustomCursor from './utils/CursorAnimation'
+import Footer from './components/Footer'
 
 export default function App() {
   return (
-    <div className='font-sora scroll-smooth overflow-x-hidden'>
-      <CustomCursor/>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <Home />
-      <Skills />
-      <About />
-      <Projects />
-      <Contact />
-
+      <main id="main" tabIndex={-1}>
+        <Home />
+        <Skills />
+        <Projects />
+        <About />
+        <Experience />
+        <Contact />
+      </main>
       <Footer />
-    </div>
+    </>
   )
 }
